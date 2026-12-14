@@ -8,9 +8,9 @@ main{background:white;border-radius:20px;padding:2rem}h1{font-size:1.55rem;margi
 input{display:block;font:inherit;width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #a8bdc7;border-radius:8px;margin:.4rem 0 1.4rem}
 output{display:block;font-size:1.7rem;color:#006955;font-weight:600}small{display:block;margin:1rem;overflow-wrap:anywhere}
 </style>
-<main><h1>Стоимость работ</h1>
-<label>Часы<input type="number" min="0" step="any" value="8" id="hours"></label>
-<label>Ставка, ₽/ч<input type="number" min="0" step="any" value="750" id="rate"></label>
+<main><h1>Калькулятор стоимости работ</h1>
+<label>Часы<input type="number" inputmode="decimal" min="0" step="any" value="8" id="hours"></label>
+<label>Ставка, ₽/ч<input type="number" inputmode="decimal" min="0" step="any" value="750" id="rate"></label>
 Итого<output id="result"></output></main>
 <small>Сборка · {{version}}</small>
 <script type="module">
