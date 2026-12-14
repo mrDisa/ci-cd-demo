@@ -1,0 +1,51 @@
+name: Pages CI/CD
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - run: node --test
+      - run: node build.mjs
+      - run: node check.mjs
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
+      - name: Verify release
+        env:
+          URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for i in {1..12}; do
+            if curl -fsSL --max-time 10 "$URL" | grep -Fq "$GITHUB_SHA"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
